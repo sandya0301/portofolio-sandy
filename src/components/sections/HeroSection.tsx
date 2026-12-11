@@ -1,4 +1,4 @@
-import { ArrowDownRight, Mail } from "lucide-react";
+import { ArrowDownRight, FileDown, Mail } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { ButtonLink } from "@/components/ui/Button";
 import { DesignerPortraitFrame } from "@/components/ui/DesignerPortraitFrame";
@@ -48,15 +48,16 @@ export function HeroSection() {
               <HeroMotionItem delay={0.12} y={24}>
                 <h1
                   id="hero-heading"
-                  className="font-heading text-hero font-extrabold text-ink uppercase"
+                  className="font-heading text-hero font-extrabold text-ink"
                 >
-                  Hi, I&apos;m <span className="text-primary">Sandya</span>
+                  {hero.greetingPrefix}{" "}
+                  <span className="text-primary">{hero.greetingName}</span>
                   <span className="text-ink">.</span>
                 </h1>
               </HeroMotionItem>
 
               <HeroMotionItem delay={0.2} y={24}>
-                <p className="font-heading text-xl sm:text-2xl lg:text-[30px] font-bold tracking-[-0.02em] text-ink/90 leading-[1.2]">
+                <p className="font-heading text-xl sm:text-2xl lg:text-[28px] font-bold tracking-[-0.02em] text-ink/90 leading-[1.25]">
                   {hero.subheadline}
                 </p>
               </HeroMotionItem>
@@ -64,26 +65,36 @@ export function HeroSection() {
 
             {/* Step 3: Supporting Narrative */}
             <HeroMotionItem delay={0.28} y={20}>
-              <p className="max-w-xl text-[15.5px] sm:text-[17px] text-body leading-[1.7]">
+              <p className="max-w-xl text-[15.5px] sm:text-[17px] text-body leading-[1.72]">
                 {hero.description}
               </p>
             </HeroMotionItem>
 
-            {/* Step 4: Staggered CTAs & Technical Metadata */}
+            {/* Step 4: Staggered CTAs (Lihat Proyek + Download CV + Kontak) */}
             <HeroMotionItem delay={0.36} y={18} className="space-y-5 pt-1">
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="flex flex-wrap items-center gap-3">
                 <ButtonLink href={hero.primaryCta.href} variant="primary">
                   <span>{hero.primaryCta.label}</span>
                   <ArrowDownRight aria-hidden="true" className="h-4 w-4" />
                 </ButtonLink>
-                <ButtonLink href={hero.secondaryCta.href} variant="secondary">
-                  <Mail aria-hidden="true" className="h-4 w-4 text-primary" />
+
+                <a
+                  href={profileData.cvPath}
+                  download="CV-Sandya-Hafiduddin-Faristyo.pdf"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-5 font-mono text-xs sm:text-sm uppercase tracking-wider font-medium text-ink tactile-surface select-none whitespace-nowrap"
+                >
+                  <FileDown aria-hidden="true" className="h-4 w-4 text-primary" />
                   <span>{hero.secondaryCta.label}</span>
+                </a>
+
+                <ButtonLink href="#contact" variant="ghost">
+                  <Mail aria-hidden="true" className="h-4 w-4 text-primary" />
+                  <span>Kontak</span>
                 </ButtonLink>
               </div>
 
               <ul
-                aria-label="Key profile metadata"
+                aria-label="Informasi singkat profil"
                 className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 border-t border-line font-mono text-[11.5px] uppercase tracking-[0.06em] text-muted"
               >
                 {hero.metadata.map((item, idx) => (

@@ -33,7 +33,7 @@ export function HighlightsSection() {
             {/* Organizational Experience */}
             <div className="lg:col-span-5 space-y-4">
               <h3 className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
-                Organizational Experience
+                Pengalaman Organisasi
               </h3>
               <div className="space-y-4">
                 {highlights.organizations.map((org) => (
@@ -66,7 +66,7 @@ export function HighlightsSection() {
             {/* Selected Achievements Ledger */}
             <div className="lg:col-span-7 space-y-4">
               <h3 className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
-                Selected Achievements
+                Prestasi Terpilih
               </h3>
               <ul className="divide-y divide-line rounded-xl border border-line bg-surface px-6">
                 {highlights.achievements.map((item) => (

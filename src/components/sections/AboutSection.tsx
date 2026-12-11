@@ -49,7 +49,7 @@ export function AboutSection() {
                   id="about-heading"
                   className="font-heading text-section-heading font-extrabold text-ink"
                 >
-                  A little <span className="text-primary">about me.</span>
+                  Tentang <span className="text-primary">saya.</span>
                 </h2>
               </div>
 

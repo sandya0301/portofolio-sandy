@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Info } from "lucide-react";
 import {
   type FeaturedProject,
@@ -16,6 +17,7 @@ interface ProjectCaseStudyProps {
 export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
   const nextProject = getNextFeaturedProject(project.slug);
   const { caseStudy } = project;
+  const hasGallery = Boolean(project.gallery && project.gallery.length > 0);
 
   return (
     <div id="case-study-top" className="flex flex-col">
@@ -27,10 +29,10 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
             <div>
               <Link
                 href="/#projects"
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-sm font-medium text-body hover:border-primary/40 hover:text-primary transition-colors duration-200"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 font-mono text-xs uppercase tracking-wider font-medium text-body hover:border-primary hover:text-primary transition-colors duration-200"
               >
                 <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-                <span>Back to Selected Work</span>
+                <span>Kembali ke Proyek</span>
               </Link>
             </div>
 
@@ -38,14 +40,14 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
             <div className="max-w-3xl space-y-4">
               <div className="flex flex-wrap items-center gap-3">
                 <SectionLabel
-                  label={`PROJECT ${project.number} / ${project.category}`}
+                  label={`PROYEK ${project.number} / ${project.category}`}
                 />
-                <span className="inline-flex items-center rounded-full border border-blue-soft bg-blue-pale px-3 py-0.5 font-mono text-xs font-medium text-primary">
+                <span className="inline-flex items-center rounded-md border border-blue-soft bg-blue-pale px-2.5 py-0.5 font-mono text-xs font-semibold text-primary">
                   {project.status}
                 </span>
               </div>
 
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink leading-[1.12]">
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink leading-[1.12]">
                 {project.fullTitle}
               </h1>
 
@@ -61,7 +63,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
                     size="sm"
                     external
                   >
-                    <span>{project.liveLabel ?? "Open Prototype"}</span>
+                    <span>{project.liveLabel ?? "Buka Prototype"}</span>
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   </ButtonLink>
                 </div>
@@ -69,10 +71,10 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
             </div>
 
             {/* Quick Metadata Bar */}
-            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 rounded-xl border border-line bg-surface p-5 sm:p-6">
               <div className="space-y-1">
                 <dt className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-                  Category
+                  Kategori
                 </dt>
                 <dd className="text-sm font-semibold text-ink">
                   {project.category}
@@ -81,7 +83,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
               <div className="space-y-1">
                 <dt className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-                  Current Status
+                  Status Saat Ini
                 </dt>
                 <dd className="text-sm font-semibold text-primary">
                   {project.status}
@@ -96,7 +98,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
                   {project.tools.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-xs text-ink"
+                      className="rounded-md border border-line bg-canvas px-2.5 py-0.5 font-mono text-xs text-ink"
                     >
                       {item}
                     </span>
@@ -105,7 +107,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
               </div>
             </dl>
 
-            {/* Visual Preview Frame */}
+            {/* Primary Visual Cover Frame */}
             <div className="max-w-4xl">
               <ProjectVisualPreview project={project} priority />
             </div>
@@ -114,27 +116,27 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
         {/* Main Editorial Case Study Body */}
         <div className="container-editorial py-14 sm:py-16 lg:py-20 space-y-14 lg:space-y-16">
-          {/* Background & Problem Context */}
+          {/* 01: Background & Problem Context */}
           <section
             aria-labelledby="cs-context-heading"
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
           >
             <div className="lg:col-span-4 space-y-2">
-              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary">
-                01 / CONTEXT
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary font-semibold">
+                01 / KONTEKS
               </p>
               <h2
                 id="cs-context-heading"
                 className="font-heading text-2xl font-bold text-ink"
               >
-                Background &amp; Problem
+                Latar Belakang &amp; Masalah
               </h2>
             </div>
 
             <div className="lg:col-span-8 space-y-6">
               <div className="space-y-2">
                 <h3 className="font-heading text-lg font-semibold text-ink">
-                  Project Background
+                  Latar Belakang Proyek
                 </h3>
                 <p className="text-[15.5px] sm:text-base text-body leading-[1.75]">
                   {caseStudy.background}
@@ -143,7 +145,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
               <div className="space-y-2">
                 <h3 className="font-heading text-lg font-semibold text-ink">
-                  Problem &amp; Context
+                  Masalah yang Dipecahkan
                 </h3>
                 <p className="text-[15.5px] sm:text-base text-body leading-[1.75]">
                   {caseStudy.problemContext}
@@ -152,29 +154,103 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
             </div>
           </section>
 
+          {/* Optional Multi-Screen Interface Gallery (e.g. SafetyLog Supervisor + Pelapor + QR) */}
+          {hasGallery && project.gallery && (
+            <>
+              <hr className="border-line" />
+              <section
+                aria-labelledby="cs-gallery-heading"
+                className="space-y-8"
+              >
+                <div className="space-y-2 max-w-2xl">
+                  <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary font-semibold">
+                    KEY SCREENS {"//"} INTERFACE SHOWCASE
+                  </p>
+                  <h2
+                    id="cs-gallery-heading"
+                    className="font-heading text-2xl sm:text-3xl font-bold text-ink"
+                  >
+                    Tampilan Layar Utama &amp; Alur Pengguna
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {project.gallery.map((item) => (
+                    <figure
+                      key={item.src}
+                      className={`overflow-hidden rounded-xl border border-line bg-surface p-4 sm:p-5 flex flex-col justify-between gap-4 ${
+                        item.orientation === "landscape" ? "md:col-span-2" : ""
+                      }`}
+                    >
+                      <div
+                        className={`relative w-full overflow-hidden rounded-lg border border-line bg-canvas ${
+                          item.orientation === "landscape"
+                            ? "aspect-[16/9]"
+                            : "aspect-[4/4.8] flex items-center justify-center bg-subtle-grid p-4"
+                        }`}
+                      >
+                        {item.orientation === "landscape" ? (
+                          <Image
+                            src={item.src}
+                            alt={item.title}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 960px"
+                            className="object-cover object-top"
+                          />
+                        ) : (
+                          <div className="relative h-full aspect-[9/19] overflow-hidden rounded-[18px] border-[3px] border-ink/90 bg-white shadow-[0_12px_28px_-10px_rgba(10,12,16,0.35)]">
+                            <Image
+                              src={item.src}
+                              alt={item.title}
+                              fill
+                              sizes="(max-width: 768px) 60vw, 280px"
+                              className="object-cover object-top"
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      <figcaption className="space-y-1.5">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold">
+                          {item.role}
+                        </p>
+                        <h3 className="font-heading text-lg font-bold text-ink">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-body leading-relaxed">
+                          {item.caption}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            </>
+          )}
+
           <hr className="border-line" />
 
-          {/* Goals & My Role */}
+          {/* 02: Goals & My Role */}
           <section
             aria-labelledby="cs-role-heading"
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
           >
             <div className="lg:col-span-4 space-y-2">
-              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary">
-                02 / SCOPE &amp; ROLE
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary font-semibold">
+                02 / TUJUAN &amp; PERAN
               </p>
               <h2
                 id="cs-role-heading"
                 className="font-heading text-2xl font-bold text-ink"
               >
-                Goals &amp; Contribution
+                Tujuan &amp; Jobdesk Saya
               </h2>
             </div>
 
             <div className="lg:col-span-8 space-y-8">
               <div className="space-y-3">
                 <h3 className="font-heading text-lg font-semibold text-ink">
-                  Project Goals
+                  Tujuan Proyek
                 </h3>
                 <ul className="space-y-2.5">
                   {caseStudy.goals.map((goal) => (
@@ -192,27 +268,31 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-line bg-surface p-6 space-y-4">
+              <div className="rounded-xl border border-line bg-surface p-6 space-y-4">
                 <div className="space-y-1.5">
                   <h3 className="font-heading text-lg font-semibold text-ink">
-                    My Role
+                    Peran Saya
                   </h3>
                   <p className="text-sm sm:text-[15px] text-body leading-relaxed">
                     {caseStudy.roleSummary}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-line/80">
+                <div className="pt-3 border-t border-line/80">
                   <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted mb-2.5">
-                    Key Contributions
+                    Kontribusi &amp; Jobdesk
                   </p>
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="space-y-2">
                     {project.contributions.map((item) => (
                       <li
                         key={item}
-                        className="rounded-xl border border-line bg-canvas px-3 py-1 text-xs sm:text-[13px] font-medium text-ink"
+                        className="flex items-start gap-2.5 text-sm font-medium text-ink"
                       >
-                        {item}
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 rounded-full bg-primary shrink-0"
+                        />
+                        <span>{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -223,20 +303,20 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
           <hr className="border-line" />
 
-          {/* Process */}
+          {/* 03: Process */}
           <section
             aria-labelledby="cs-process-heading"
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
           >
             <div className="lg:col-span-4 space-y-2">
-              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary">
-                03 / PROCESS
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary font-semibold">
+                03 / PROSES
               </p>
               <h2
                 id="cs-process-heading"
                 className="font-heading text-2xl font-bold text-ink"
               >
-                Approach &amp; Workflow
+                Pendekatan &amp; Alur Kerja
               </h2>
             </div>
 
@@ -244,10 +324,10 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
               {caseStudy.process.map((step) => (
                 <div
                   key={step.phase}
-                  className="rounded-2xl border border-line bg-surface p-5 space-y-2.5"
+                  className="rounded-xl border border-line bg-surface p-5 space-y-2.5"
                 >
                   <span className="font-mono text-xs font-semibold text-primary">
-                    STEP {step.phase}
+                    TAHAP {step.phase}
                   </span>
                   <h3 className="font-heading text-base font-bold text-ink leading-snug">
                     {step.title}
@@ -262,20 +342,20 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
           <hr className="border-line" />
 
-          {/* Design / Technical Decisions */}
+          {/* 04: Design / Technical Decisions */}
           <section
             aria-labelledby="cs-decisions-heading"
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
           >
             <div className="lg:col-span-4 space-y-2">
-              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary">
-                04 / DECISIONS
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary font-semibold">
+                04 / KEPUTUSAN
               </p>
               <h2
                 id="cs-decisions-heading"
                 className="font-heading text-2xl font-bold text-ink"
               >
-                Key Decisions
+                Keputusan Desain &amp; Teknis
               </h2>
             </div>
 
@@ -283,7 +363,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
               {caseStudy.decisions.map((decision) => (
                 <div
                   key={decision.title}
-                  className="rounded-2xl border border-line bg-surface p-6 space-y-2"
+                  className="rounded-xl border border-line bg-surface p-6 space-y-2"
                 >
                   <h3 className="font-heading text-lg font-bold text-ink">
                     {decision.title}
@@ -298,26 +378,25 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
           <hr className="border-line" />
 
-          {/* Current Status & Reflection */}
+          {/* 05: Current Status & Reflection */}
           <section
             aria-labelledby="cs-reflection-heading"
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
           >
             <div className="lg:col-span-4 space-y-2">
-              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary">
-                05 / OUTCOME
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-primary font-semibold">
+                05 / HASIL
               </p>
               <h2
                 id="cs-reflection-heading"
                 className="font-heading text-2xl font-bold text-ink"
               >
-                Status &amp; Reflection
+                Status &amp; Refleksi
               </h2>
             </div>
 
             <div className="lg:col-span-8 space-y-6">
-              {/* Honest Scope Notice */}
-              <div className="flex items-start gap-3.5 rounded-2xl border border-blue-soft bg-blue-pale/70 p-5">
+              <div className="flex items-start gap-3.5 rounded-xl border border-blue-soft bg-blue-pale/70 p-5">
                 <Info
                   aria-hidden="true"
                   className="h-5 w-5 text-primary shrink-0 mt-0.5"
@@ -329,7 +408,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
               <div className="space-y-2">
                 <h3 className="font-heading text-lg font-semibold text-ink">
-                  What I Learned
+                  Pelajaran yang Didapat
                 </h3>
                 <p className="text-[15.5px] sm:text-base text-body leading-[1.75]">
                   {caseStudy.reflection}
@@ -344,7 +423,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
                       variant="primary"
                       external
                     >
-                      <span>{project.liveLabel ?? "Open Prototype"}</span>
+                      <span>{project.liveLabel ?? "Buka Prototype"}</span>
                       <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                     </ButtonLink>
                   )}
@@ -354,7 +433,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
                       variant="secondary"
                       external
                     >
-                      <span>View Repository on GitHub</span>
+                      <span>Lihat Repositori GitHub</span>
                       <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                     </ButtonLink>
                   )}
@@ -367,14 +446,14 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
       {/* Next Project Navigation */}
       <section
-        aria-label="Next project navigation"
+        aria-label="Navigasi studi kasus berikutnya"
         className="py-12 sm:py-16 bg-canvas"
       >
         <div className="container-editorial">
-          <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="rounded-xl border border-line bg-surface p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-1.5">
               <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-                Next Case Study &bull; {nextProject.number}
+                Studi Kasus Berikutnya &bull; {nextProject.number}
               </p>
               <h2 className="font-heading text-2xl font-bold text-ink">
                 {nextProject.name}
@@ -384,14 +463,14 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
             <div className="flex flex-wrap items-center gap-3">
               <ButtonLink href="/#projects" variant="secondary" size="md">
-                <span>All Projects</span>
+                <span>Semua Proyek</span>
               </ButtonLink>
               <ButtonLink
                 href={`/work/${nextProject.slug}`}
                 variant="primary"
                 size="md"
               >
-                <span>Read {nextProject.name}</span>
+                <span>Baca {nextProject.name}</span>
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </ButtonLink>
             </div>

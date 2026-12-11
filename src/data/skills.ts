@@ -14,9 +14,9 @@ export interface SkillGroup {
 
 export const skillsSectionCopy = {
   sectionLabel: "03 / TOOLKIT",
-  heading: "Tools I work with.",
+  heading: "Tools & teknologi.",
   description:
-    "A collection of tools and technologies I use or explore across design, web development, and technical projects.",
+    "Kumpulan tools dan teknologi yang saya gunakan serta eksplorasi di bidang UI/UX Design, Web Development, hingga sistem jaringan.",
 } as const;
 
 export const skillGroups: SkillGroup[] = [
@@ -25,7 +25,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Design & Product",
     exposure: "Used in Projects",
     summary:
-      "Structuring user flows, organizing information architecture, and crafting interactive interface prototypes.",
+      "Menyusun user flow, information architecture, wireframe, dan prototype antarmuka interaktif.",
     items: [
       "UI/UX Design",
       "Wireframing",
@@ -41,7 +41,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Web Development",
     exposure: "Used in Projects",
     summary:
-      "Translating digital layouts into structured, responsive web pages and exploring web application frameworks.",
+      "Menerjemahkan rancangan desain menjadi halaman web yang terstruktur, responsif, dan fungsional.",
     items: ["HTML", "CSS", "JavaScript", "Laravel"],
   },
   {
@@ -49,7 +49,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Systems & Infrastructure",
     exposure: "Familiar With",
     summary:
-      "Hands-on technical exploration through SIJA coursework covering operating systems, networking, and microcontrollers.",
+      "Eksplorasi teknis melalui pembelajaran SIJA meliputi sistem operasi Linux, jaringan, dan mikrokontroler.",
     items: ["Linux", "Network Configuration", "ESP32", "MicroPython"],
   },
   {
@@ -57,8 +57,8 @@ export const skillGroups: SkillGroup[] = [
     title: "Cloud & Database Exploration",
     exposure: "Explored",
     summary:
-      "Services studied and mapped during website architecture planning and cloud deployment labs.",
-    note: "Explored through system architecture planning and technical coursework rather than production administration.",
+      "Layanan cloud & database yang dipelajari dan dipetakan dalam perencanaan arsitektur website.",
+    note: "Dieksplorasi dalam perencanaan arsitektur sistem dan praktikum, bukan klaim administrasi produksi tingkat lanjut.",
     items: ["Supabase", "PostgreSQL", "Cloudinary", "Cloudflare"],
   },
 ];

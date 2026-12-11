@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, FileDown, Mail } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ButtonLink } from "@/components/ui/Button";
@@ -22,7 +22,7 @@ export function ContactSection() {
                 <SectionLabel label={contact.sectionLabel} />
                 <h2
                   id="contact-heading"
-                  className="font-heading text-section-heading font-extrabold uppercase text-ink"
+                  className="font-heading text-section-heading font-extrabold text-ink"
                 >
                   {contact.heading}
                 </h2>
@@ -41,7 +41,18 @@ export function ContactSection() {
                     <Mail aria-hidden="true" className="h-4 w-4" />
                     <span>{contact.ctaLabel}</span>
                   </ButtonLink>
+
+                  <a
+                    href={profileData.cvPath}
+                    download="CV-Sandya-Hafiduddin-Faristyo.pdf"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-canvas px-4 font-mono text-xs uppercase tracking-wider font-medium text-ink tactile-surface"
+                  >
+                    <FileDown aria-hidden="true" className="h-4 w-4 text-primary" />
+                    <span>Download CV</span>
+                  </a>
+
                   <CopyEmailButton email={profileData.email} />
+
                   <ButtonLink
                     href={profileData.githubUrl}
                     variant="secondary"
@@ -55,7 +66,7 @@ export function ContactSection() {
 
                 <div className="space-y-1 lg:text-right">
                   <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
-                    Direct Email
+                    Email Langsung
                   </p>
                   <a
                     href={`mailto:${profileData.email}`}

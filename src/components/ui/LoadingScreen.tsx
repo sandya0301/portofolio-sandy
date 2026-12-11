@@ -98,12 +98,12 @@ export function LoadingScreen() {
         return;
       }
 
-      // Phase 1: Hold closed blue sheet briefly so visitor sees the closed zipper (0ms -> 380ms)
+      // Phase 1: Snappy closed blue sheet beat (0ms -> 240ms)
       const startUnzipTimer = window.setTimeout(() => {
         if (skippedRef.current) return;
 
-        // Phase 2: Smooth 1100ms zipper pull from top to bottom + full panel separation
-        const unzipDuration = 1120;
+        // Phase 2: Crisp 820ms zipper pull from top to bottom + full panel separation
+        const unzipDuration = 820;
         const startTime = performance.now();
 
         const animateZip = (now: number) => {
@@ -111,7 +111,6 @@ export function LoadingScreen() {
           const elapsed = now - startTime;
           const raw = Math.min(1, elapsed / unzipDuration);
 
-          // Tactile zipper ease: decisive start, smooth glide, clean finish
           const eased =
             raw < 0.5
               ? 4 * raw * raw * raw
@@ -122,16 +121,16 @@ export function LoadingScreen() {
           if (raw < 1) {
             rafRef.current = window.requestAnimationFrame(animateZip);
           } else {
-            // Phase 3: Brief welcome beat (480ms), then fade cleanly into Hero
+            // Phase 3: Crisp welcome beat (340ms), then fade cleanly into Hero
             const exitTimer = window.setTimeout(() => {
               finishIntro();
-            }, 480);
+            }, 340);
             timersRef.current.push(exitTimer);
           }
         };
 
         rafRef.current = window.requestAnimationFrame(animateZip);
-      }, 380);
+      }, 240);
 
       timersRef.current.push(startUnzipTimer);
     },

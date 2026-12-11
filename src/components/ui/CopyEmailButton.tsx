@@ -30,12 +30,12 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
       {copied ? (
         <>
           <Check aria-hidden="true" className="h-4 w-4 text-primary" />
-          <span className="text-primary">Copied</span>
+          <span className="text-primary">Tersalin</span>
         </>
       ) : (
         <>
           <Copy aria-hidden="true" className="h-4 w-4 text-primary" />
-          <span>Copy Email</span>
+          <span>Salin Email</span>
         </>
       )}
     </button>

@@ -159,9 +159,9 @@ export function ToolkitSandbox() {
       const baseY =
         padTop + (rows > 1 ? (row / (rows - 1)) * usableH : usableH / 2);
 
-      // Gentle flowing rightward + soft vertical wave drift
-      const speedX = 0.42 + (idx % 4) * 0.14;
-      const speedY = ((idx % 2 === 0 ? 1 : -1) * (0.18 + (idx % 3) * 0.08));
+      // Calmer, soothing ambient float so visitors stay comfortable while reading
+      const speedX = 0.22 + (idx % 4) * 0.06;
+      const speedY = (idx % 2 === 0 ? 1 : -1) * (0.1 + (idx % 3) * 0.04);
 
       return {
         x: Math.max(8, Math.min(width - TILE_W - 8, baseX)),
@@ -232,10 +232,10 @@ export function ToolkitSandbox() {
             }
 
             // Softly settle any strong user toss back toward calm ambient speed
-            const targetVx = 0.42 + (idx % 4) * 0.14;
-            p.vx += (targetVx - p.vx) * 0.015;
-            if (Math.abs(p.vy) > 0.65) {
-              p.vy *= 0.96;
+            const targetVx = 0.22 + (idx % 4) * 0.06;
+            p.vx += (targetVx - p.vx) * 0.02;
+            if (Math.abs(p.vy) > 0.35) {
+              p.vy *= 0.95;
             }
           }
 

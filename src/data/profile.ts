@@ -30,94 +30,97 @@ export const profileData = {
   school: "SMK Telkom Sidoarjo",
   program: "Sistem Informasi Jaringan dan Aplikasi (SIJA)",
   programShort: "SIJA",
-  academicPeriod: "2024–Present",
-  location: "Sidoarjo, East Java, Indonesia",
+  academicPeriod: "2024–Sekarang",
+  location: "Sidoarjo, Jawa Timur, Indonesia",
   locationShort: "Sidoarjo, Indonesia",
   email: "sandyahafiduddin03@gmail.com",
   githubUrl: "https://github.com/sandya0301",
   githubHandle: "@sandya0301",
+  cvPath: "/CV-Sandya-Hafiduddin-Faristyo.pdf",
   tagline: "Designing meaningful experiences. Building digital solutions.",
-  availabilityLabel: "Open to internship opportunities",
+  availabilityLabel: "Terbuka untuk peluang magang",
   hero: {
     eyebrow: "UI/UX DESIGN • WEB DEVELOPMENT",
-    greeting: "Hi, I'm Sandya.",
-    subheadline: "I build thoughtful digital experiences.",
+    greetingPrefix: "Halo, saya",
+    greetingName: "Sandya",
+    subheadline:
+      "Merancang antarmuka digital yang jelas dan mewujudkannya ke web.",
     description:
-      "I'm an SIJA student at SMK Telkom Sidoarjo with an interest in UI/UX design and web development. I enjoy turning ideas and user needs into clear interfaces and meaningful digital solutions.",
+      "Siswa kelas XII SIJA di SMK Telkom Sidoarjo dengan ketertarikan pada UI/UX Design dan Front-End Web Development. Saya senang mengubah kebutuhan pengguna menjadi user flow yang terstruktur, prototype interaktif, dan tampilan web yang responsif.",
     primaryCta: {
-      label: "Explore Projects",
+      label: "Lihat Proyek",
       href: "#projects",
     },
     secondaryCta: {
-      label: "Get in Touch",
-      href: "#contact",
+      label: "Download CV",
+      href: "/CV-Sandya-Hafiduddin-Faristyo.pdf",
     },
     metadata: [
-      "Based in Sidoarjo, Indonesia",
+      "Sidoarjo, Indonesia",
       "UI/UX Design & Web Development",
       "SMK Telkom Sidoarjo",
     ],
   },
   about: {
     sectionLabel: "01 / ABOUT",
-    heading: "A little about me.",
+    heading: "Tentang saya.",
     paragraphs: [
-      "Saya adalah siswa kelas XII jurusan Sistem Informasi Jaringan dan Aplikasi (SIJA) di SMK Telkom Sidoarjo. Saya memiliki ketertarikan pada UI/UX Design dan Web Development, terutama dalam merancang struktur informasi, menyusun user flow, membuat prototipe, serta memahami proses implementasinya ke dalam website.",
-      "Saya menikmati proses belajar melalui proyek nyata, mulai dari memahami masalah, menyusun solusi, merancang antarmuka, hingga mengeksplorasi teknologi yang mendukung sebuah produk digital.",
+      "Saya adalah siswa kelas XII jurusan Sistem Informasi Jaringan dan Aplikasi (SIJA) di SMK Telkom Sidoarjo. Fokus utama saya berada di persimpangan UI/UX Design dan Web Development—mulai dari menyusun information architecture, merancang user flow, membuat wireframe & prototype, hingga memahami proses implementasinya ke website.",
+      "Saya menikmati proses belajar melalui proyek nyata: membedah masalah pengguna, menyusun solusi yang terarah, merancang antarmuka yang nyaman dipakai, serta mengeksplorasi teknologi pendukung di balik sebuah produk digital.",
     ],
     facts: [
       {
-        label: "Education",
+        label: "Pendidikan",
         value: "SMK Telkom Sidoarjo — SIJA",
       },
       {
-        label: "Location",
+        label: "Domisili",
         value: "Sidoarjo, Indonesia",
       },
       {
-        label: "Focus",
+        label: "Fokus Utama",
         value: "UI/UX Design & Front-End Development",
       },
     ] satisfies QuickFact[],
   },
   highlights: {
     sectionLabel: "04 / HIGHLIGHTS",
-    heading: "Beyond the screen.",
+    heading: "Di luar layar.",
     description:
-      "Experiences in student leadership and competitions that shape how I collaborate, communicate, and stay disciplined.",
+      "Pengalaman organisasi, kompetisi, dan sertifikasi yang melatih kedisiplinan, komunikasi, serta cara saya berkolaborasi dalam tim.",
     organizations: [
       {
         role: "Wakil Ketua Paskibra",
         organization: "SMK Telkom Sidoarjo",
         period: "2025–2026",
         summary:
-          "Supporting organizational coordination, team discipline, and training execution across school ceremonial and competition activities.",
+          "Mendukung koordinasi organisasi, kedisiplinan tim, serta pelaksanaan latihan untuk kegiatan upacara sekolah maupun perlombaan.",
       },
     ] satisfies OrganizationItem[],
     achievements: [
       {
         title: "Finalis Web Development",
         event: "JYCC Jawa Timur",
-        category: "Web Development Competition",
+        category: "Kompetisi Web",
       },
       {
         title: "Juara Perintis 1",
         event: "LKBB Pandawa",
-        category: "Paskibra Competition",
+        category: "Kompetisi Paskibra",
       },
       {
         title: "Juara Bina 2",
         event: "LKBB Sejati",
-        category: "Paskibra Competition",
+        category: "Kompetisi Paskibra",
       },
     ] satisfies AchievementItem[],
   },
   contact: {
     sectionLabel: "05 / CONTACT",
-    heading: "Have an idea? Let's make it happen.",
+    heading: "Punya ide? Mari wujudkan bersama.",
     description:
-      "I'm always open to learning, collaborating, and exploring new opportunities in UI/UX Design and Web Development.",
-    ctaLabel: "Let's Talk",
+      "Saya selalu terbuka untuk belajar, berkolaborasi, dan mengeksplorasi peluang magang di bidang UI/UX Design maupun Front-End Web Development.",
+    ctaLabel: "Kirim Email",
   },
   navigation: [
     { label: "About", href: "/#about" },

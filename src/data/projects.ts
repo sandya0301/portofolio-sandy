@@ -11,6 +11,14 @@ export interface CaseStudyStep {
   description: string;
 }
 
+export interface ProjectGalleryItem {
+  src: string;
+  role: string;
+  title: string;
+  caption: string;
+  orientation: "landscape" | "portrait";
+}
+
 export interface FeaturedProject {
   slug: FeaturedProjectSlug;
   number: string;
@@ -30,6 +38,7 @@ export interface FeaturedProject {
   imagePath?: string;
   imagePresentation?: "landscape" | "mobile-frame";
   imagePosition?: "top" | "center";
+  gallery?: ProjectGalleryItem[];
   caseStudy: {
     overview: string;
     background: string;
@@ -61,94 +70,121 @@ export const featuredProjects: FeaturedProject[] = [
     slug: "safetylog",
     number: "01",
     name: "SafetyLog",
-    fullTitle: "SafetyLog — Industrial Safety & Machine Reliability Concept",
+    fullTitle: "SafetyLog — Platform Digital K3 & Keandalan Mesin Industri",
     category: "Digital Product Design / Industrial Safety",
     shortDescription:
-      "A digital platform concept designed to support workplace safety and machine reliability in manufacturing environments.",
+      "Konsep platform digital K3 & keandalan mesin industri dengan Dashboard Supervisor, Ruang Kerja Pelapor, serta fitur Pindai QR Mesin.",
     detailedDescription:
-      "SafetyLog merupakan konsep platform digital yang dirancang untuk mendukung keselamatan kerja dan keandalan mesin di industri manufaktur. Proses perancangan berfokus pada kebutuhan pengguna manajemen, struktur informasi, rancangan fitur, dan antarmuka aplikasi mobile.",
+      "SafetyLog merupakan konsep platform digital yang dirancang untuk mendukung keselamatan kerja (K3) dan keandalan mesin di lingkungan manufaktur. Perancangan mencakup alur pelaporan cepat berbasis scan QR untuk operator lapangan hingga dashboard monitoring untuk supervisor dan manajemen.",
     status: "Concept / Prototype",
     previewLabel: "Concept Preview",
     toolsLabel: "Tools",
     tools: ["Figma", "FigCraft"],
     liveUrl: "https://safetylog.up.railway.app/login",
-    liveLabel: "Open SafetyLog",
-    imagePath: "/images/projects/safetylog-login.jpg",
-    imagePresentation: "mobile-frame",
+    liveLabel: "Buka SafetyLog",
+    imagePath: "/images/projects/safetylog-supervisor.png",
+    imagePresentation: "landscape",
+    imagePosition: "top",
+    gallery: [
+      {
+        src: "/images/projects/safetylog-supervisor.png",
+        role: "Supervisor View • Desktop",
+        title: "Dashboard Keandalan & K3",
+        caption:
+          "Menyajikan ringkasan kasus terbuka, tindakan terlambat, deteksi mesin berulang dalam 90 hari, tombol Ringkasan AI, serta grafik distribusi kasus per mesin dan kategori.",
+        orientation: "landscape",
+      },
+      {
+        src: "/images/projects/safetylog-pelapor.png",
+        role: "Pelapor View • Mobile",
+        title: "Ruang Kerja Pelapor",
+        caption:
+          "Antarmuka mobile-first bagi pekerja lapangan untuk langsung mengakses tombol + Lapor Masalah Baru, memantau laporan aktif, tindakan PIC, dan riwayat laporan terbaru.",
+        orientation: "portrait",
+      },
+      {
+        src: "/images/projects/safetylog-qr.jpg",
+        role: "Field Input • Mobile",
+        title: "Pindai QR Mesin",
+        caption:
+          "Fitur auto-scan kamera ke stiker QR mesin agar identifikasi aset lebih cepat dan akurat, dilengkapi opsi unggah foto QR serta fallback Pilih Mesin Manual bila stiker rusak.",
+        orientation: "portrait",
+      },
+    ],
     contributions: [
-      "Product concept planning",
-      "Feature planning",
-      "Information structure",
-      "Mobile UI design",
-      "Prototype development",
+      "Perencanaan konsep produk & alur multi-role (Pelapor & Supervisor)",
+      "Perancangan fitur inti (Pindai QR Mesin, Ruang Kerja Pelapor, Dashboard K3)",
+      "Penyusunan information architecture & struktur navigasi",
+      "Perancangan UI desktop & mobile yang responsif",
+      "Pengembangan prototype interaktif menggunakan Figma & FigCraft",
     ],
     caseStudy: {
       overview:
-        "SafetyLog adalah eksplorasi konsep produk digital berbentuk prototipe aplikasi mobile yang dirancang untuk membantu pencatatan keselamatan kerja (K3) serta pemantauan keandalan mesin pada lingkungan manufaktur.",
+        "SafetyLog adalah konsep platform digital untuk membantu pelaporan keselamatan kerja (K3) dan pemantauan keandalan mesin di industri manufaktur—menghubungkan operator lapangan (Pelapor) melalui alur Pindai QR Mesin dengan pihak Supervisor melalui Dashboard K3.",
       background:
-        "Lingkungan industri manufaktur membutuhkan alur pelaporan kondisi mesin dan insiden keselamatan yang cepat, terstruktur, serta mudah dipantau oleh pihak manajemen. Proyek ini dimulai sebagai eksplorasi perancangan produk untuk menyatukan pencatatan inspeksi lapangan dan visibilitas manajemen dalam satu antarmuka mobile yang ringkas.",
+        "Lingkungan manufaktur membutuhkan alur pelaporan kondisi mesin dan potensi bahaya K3 yang cepat di lapangan sekaligus mudah dipantau oleh supervisor. Proyek ini dirancang untuk menyatukan kebutuhan pencatatan lapangan yang ringkas (mobile) dengan visibilitas pemantauan kasus berulang di level manajemen (desktop).",
       problemContext:
-        "Pencatatan kondisi mesin dan laporan keselamatan yang tersebar atau tidak memiliki hierarki informasi yang jelas dapat memperlambat tindak lanjut manajemen. Tantangan utama dalam perancangan ini adalah menyusun struktur informasi yang tidak membebani pengguna di lapangan namun tetap menyajikan ringkasan status yang jelas bagi pengawas dan manajemen.",
+        "Pencatatan insiden atau abnormalitas mesin secara manual sering membuat kode mesin keliru dicatat, tindak lanjut terlambat, dan pola kerusakan berulang sulit terlihat. Tantangan utamanya adalah menjaga proses lapor tetap cepat dalam beberapa ketukan sambil menyajikan ringkasan prioritas yang jelas bagi supervisor.",
       goals: [
-        "Menyusun struktur informasi yang memisahkan pelaporan insiden, inspeksi mesin, dan ringkasan status secara jelas.",
-        "Merancang antarmuka aplikasi mobile dengan hierarki visual yang mudah dipindai dalam situasi kerja operasional.",
-        "Membangun prototipe interaktif untuk memvalidasi alur navigasi utama dari pencatatan hingga pemantauan.",
+        "Memisahkan ruang kerja Pelapor (mobile, aksi cepat + Pindai QR Mesin) dan Supervisor (dashboard monitoring & audit) secara tegas.",
+        "Mengurangi kesalahan identifikasi mesin melalui auto-scan QR dengan fallback manual bila stiker QR rusak.",
+        "Menyajikan ringkasan kasus terbuka, tindakan terlambat, dan mesin dengan masalah berulang agar mudah dipindai supervisor.",
       ],
       roleSummary:
-        "Berperan dalam perencanaan konsep produk, pemetaan fitur utama, penyusunan struktur informasi, perancangan antarmuka mobile, hingga pembuatan prototipe interaktif menggunakan Figma dan FigCraft.",
+        "Berperan dalam perencanaan konsep produk, pemetaan fitur multi-peran, penyusunan information architecture, perancangan UI untuk tampilan Pelapor (mobile) dan Supervisor (desktop), serta pembuatan prototype interaktif di Figma dan FigCraft.",
       process: [
         {
           phase: "01",
-          title: "Concept & User Need Framing",
+          title: "Concept & Role Framing",
           description:
-            "Mengidentifikasi kebutuhan informasi utama bagi sisi manajemen dan operasional terkait keselamatan kerja serta kondisi keandalan mesin.",
+            "Memetakan perbedaan kebutuhan informasi antara operator lapangan (Pelapor) yang butuh input cepat dan Supervisor yang butuh pantauan status menyeluruh.",
         },
         {
           phase: "02",
           title: "Feature & Information Structure",
           description:
-            "Mengelompokkan modul fitur ke dalam alur pelaporan, daftar status mesin, riwayat pengecekan, dan ringkasan prioritas tindak lanjut.",
+            "Menyusun alur Pindai QR Mesin → formulir laporan → antrean kasus → Dashboard K3 dengan indikator mesin berulang dan log audit.",
         },
         {
           phase: "03",
-          title: "Mobile Interface & Prototype Design",
+          title: "UI Design & Interactive Prototype",
           description:
-            "Merancang komponen UI mobile dengan penekanan kontras status, keterbacaan label, serta alur klik prototipe yang konsisten di Figma dan FigCraft.",
+            "Merancang komponen UI ber-kontras tinggi untuk lingkungan kerja operasional (aksen oranye-amber untuk aksi kritis, badge status jelas) di Figma dan FigCraft.",
         },
       ],
       decisions: [
         {
-          title: "Clear Status Signaling Without Visual Clutter",
+          title: "QR Auto-Scan dengan Fallback Manual",
           detail:
-            "Menggunakan indikator teks eksplisit berdampingan dengan aksen warna terstruktur agar status mesin atau laporan keselamatan langsung dikenali tanpa bergantung pada warna semata.",
+            "Di layar Pindai QR Mesin, kamera langsung memindai otomatis agar operator tidak perlu mengetik kode mesin, namun tetap disediakan opsi Unggah QR dan Pilih Mesin Manual untuk kondisi stiker rusak di pabrik.",
         },
         {
-          title: "Action-First Mobile Hierarchy",
+          title: "Action-First di Ruang Kerja Pelapor",
           detail:
-            "Menempatkan ringkasan kondisi kritis dan akses pelaporan cepat pada area jangkauan utama layar mobile untuk meminimalkan langkah navigasi.",
+            "Menempatkan tombol utama '+ Lapor Masalah Baru' tepat di bagian atas layar mobile diikuti ringkasan laporan aktif dan status kasus terbaru.",
         },
         {
-          title: "Management-Oriented Information Grouping",
+          title: "Visualisasi Pola Kerusakan di Dashboard Supervisor",
           detail:
-            "Menyusun kartu informasi agar pengawas atau manajemen dapat langsung melihat keterkaitan antara riwayat pengecekan mesin dan catatan keselamatan kerja.",
+            "Menampilkan indikator Kasus per Mesin (dengan penanda 'Berulang' untuk ambang ≥ 3 kasus/90 hari) dan Kasus per Kategori agar supervisor cepat menentukan prioritas perbaikan.",
         },
       ],
       statusNote:
-        "Status saat ini: Concept / Prototype. SafetyLog merupakan konsep produk dan prototipe desain antarmuka mobile, bukan aplikasi production yang telah diimplementasikan di perusahaan.",
+        "Status saat ini: Concept / Prototype (dengan tautan preview aplikasi uji coba di Railway). SafetyLog merupakan konsep produk dan prototype yang dikembangkan untuk eksplorasi desain, bukan klaim implementasi produksi massal di pabrik.",
       reflection:
-        "Proyek ini memperkuat pemahaman saya dalam menerjemahkan konteks operasional yang kompleks menjadi struktur informasi mobile yang rapi, terarah, dan berfokus pada kejelasan keputusan pengguna.",
+        "Melalui SafetyLog, saya belajar merancang dua antarmuka yang saling terhubung namun memiliki konteks penggunaan berbeda: kecepatan input di perangkat mobile untuk pelapor, dan kejelasan analisis data di desktop untuk supervisor.",
     },
   },
   {
     slug: "jhic",
     number: "02",
     name: "JHIC",
-    fullTitle: "JHIC — Digital School Ecosystem Website Redesign",
+    fullTitle: "JHIC — Redesign Website Resmi SMK Telkom Sidoarjo",
     category: "UI/UX Design / Education Platform",
     shortDescription:
-      "A digital school ecosystem redesign focused on connecting students, parents, prospective students, and industry partners.",
+      "Proyek redesign website resmi SMK Telkom Sidoarjo untuk merapikan beranda, navigasi, dan arsitektur informasi bagi 4 audiens utama.",
     detailedDescription:
-      "JHIC merupakan perancangan ulang ekosistem digital sekolah berbasis website. Pekerjaan mencakup penyusunan sitemap, struktur navigasi, dan arsitektur informasi untuk menghubungkan kebutuhan siswa, orang tua, calon siswa, serta mitra industri dalam satu platform digital.",
+      "JHIC merupakan proyek perancangan ulang (redesign) website resmi SMK Telkom Sidoarjo untuk ajang Jagoan Hosting Innovation Competition (JHIC). Pekerjaan berfokus pada penataan ulang tampilan beranda, sitemap, struktur navigasi, dan information architecture agar kebutuhan siswa, orang tua, calon siswa PPDB, dan mitra industri tersaji lebih rapi.",
     status: "Design / Redesign",
     previewLabel: "Redesign Preview",
     toolsLabel: "Tools",
@@ -157,79 +193,78 @@ export const featuredProjects: FeaturedProject[] = [
     imagePresentation: "landscape",
     imagePosition: "top",
     contributions: [
-      "Website redesign",
-      "Sitemap",
-      "Navigation structure",
-      "Information architecture",
-      "User journey exploration",
+      "Redesign tampilan website resmi SMK Telkom Sidoarjo",
+      "Penyusunan sitemap & struktur navigasi multi-audiens",
+      "Penataan ulang information architecture halaman beranda",
+      "Eksplorasi user journey untuk siswa, orang tua, PPDB & mitra industri",
     ],
     caseStudy: {
       overview:
-        "JHIC adalah proyek perancangan ulang (redesign) ekosistem website sekolah yang berfokus pada penataan ulang arsitektur informasi, sitemap, dan alur navigasi agar mampu melayani empat kelompok pengguna berbeda secara selaras.",
+        "JHIC adalah proyek redesign website resmi SMK Telkom Sidoarjo yang dirancang untuk menyegarkan tampilan beranda sekaligus menata ulang sitemap, struktur navigasi, dan information architecture agar mampu melayani empat kelompok audiens sekolah secara jelas.",
       background:
-        "Website ekosistem sekolah tidak hanya berfungsi sebagai halaman profil, tetapi juga menjadi titik temu informasi bagi siswa aktif, orang tua, calon siswa baru, dan mitra industri. Redesign ini tetap mempertahankan identitas sekolah yang sudah ada sambil memperbarui struktur penyajian kontennya agar lebih terorganisir.",
+        "Website resmi SMK Telkom Sidoarjo berperan penting sebagai gerbang informasi digital sekolah bagi siswa aktif, orang tua, calon siswa baru (PPDB), serta mitra industri (TeFa & kerja sama). Redesign ini dilakukan dengan tetap menjaga identitas visual khas Telkom Schools (merah-putih dan karakter sekolah digital) agar tetap autentik sebagai pembaruan website sekolah, bukan brand baru.",
       problemContext:
-        "Ketika satu platform pendidikan harus melayani banyak audiens sekaligus, navigasi sering menjadi terlalu padat dan membingungkan. Tanpa arsitektur informasi yang tegas, calon siswa kesulitan menemukan informasi pendaftaran, orang tua kesulitan mencari pembaruan akademik, dan mitra industri tidak langsung melihat peluang kolaborasi.",
+        "Karena satu website sekolah harus melayani banyak kelompok pengunjung dengan tujuan berbeda, menu navigasi dan konten beranda mudah terasa padat. Tanpa hierarki visual dan arsitektur informasi yang rapi, calon siswa kesulitan mencari info PPDB atau Trial Class, sementara orang tua dan mitra industri membutuhkan jalur informasi yang langsung mudah ditemukan.",
       goals: [
-        "Menyusun ulang sitemap dan arsitektur informasi berdasarkan kebutuhan spesifik tiap kelompok pengunjung.",
-        "Menciptakan struktur navigasi website yang intuitif tanpa menghilangkan karakter dan identitas asli sekolah.",
-        "Memetakan user journey yang jelas bagi siswa, orang tua, calon siswa, dan mitra industri.",
+        "Merancang ulang beranda website SMK Telkom Sidoarjo agar langsung menyampaikan profil unggulan sekolah (tagline, statistik jurusan, siswa aktif, alumni, dan CTA utama).",
+        "Menyusun sitemap dan menu navigasi (Beranda, Tentang Kami, Program, Informasi, TeFa, Trial Class, PPDB) yang terstruktur dan mudah dipindai.",
+        "Memetakan user journey yang jelas bagi siswa, orang tua, calon siswa baru, dan mitra industri tanpa menghilangkan identitas asli sekolah.",
       ],
       roleSummary:
-        "Bertanggung jawab pada eksplorasi user journey lintas audiens, penyusunan sitemap, penataan struktur navigasi, arsitektur informasi, serta perancangan ulang tampilan halaman website di Figma.",
+        "Bertanggung jawab pada eksplorasi user journey lintas audiens, penyusunan sitemap, penataan struktur navigasi, information architecture, serta perancangan ulang tampilan website SMK Telkom Sidoarjo menggunakan Figma.",
       process: [
         {
           phase: "01",
           title: "Audience & Journey Mapping",
           description:
-            "Memetakan tujuan kunjungan utama dari empat kelompok pengguna: siswa, orang tua, calon siswa, dan mitra industri.",
+            "Mengidentifikasi kebutuhan utama empat pengunjung website SMK Telkom Sidoarjo: siswa aktif, orang tua, calon siswa PPDB, dan mitra industri.",
         },
         {
           phase: "02",
           title: "Sitemap & Navigation Restructuring",
           description:
-            "Menyederhanakan kategori menu utama dan mengelompokkan halaman pendukung ke dalam hierarki sitemap yang logis.",
+            "Merapikan kategori menu utama pada navbar floating serta menyusun prioritas informasi dari atas ke bawah (hero, profil, program keahlian, berita).",
         },
         {
           phase: "03",
-          title: "Editorial Web Interface Redesign",
+          title: "Homepage Visual Redesign",
           description:
-            "Merancang tata letak halaman berbasis web yang bersih di Figma dengan tetap menjaga identitas brand sekolah yang menjadi bagian dari ekosistem proyek.",
+            "Mendesain ulang tampilan beranda di Figma dengan mempertahankan identitas warna merah khas SMK Telkom Sidoarjo, tipografi bersih, dan CTA 'Jelajahi Lebih Lanjut' serta 'Unduh Informasi'.",
         },
       ],
       decisions: [
         {
-          title: "Role-Aware Entry Points",
+          title: "Mempertahankan Identitas Resmi SMK Telkom Sidoarjo",
           detail:
-            "Menyediakan jalur navigasi dan pengelompokan konten yang relevan sehingga calon siswa maupun mitra industri dapat langsung menuju informasi yang mereka butuhkan.",
+            "Redesign tetap menghormati warna korporat merah-putih dan citra siswa SMK Telkom Sidoarjo sehingga hasil rancangan terasa langsung relevan untuk website institusi aslinya.",
         },
         {
-          title: "Preserving Institutional Identity",
+          title: "Hero Beranda yang Informatif di Layar Pertama",
           detail:
-            "Memperlakukan JHIC sebagai pembaruan pengalaman digital dari identitas sekolah yang sudah ada, bukan menggantinya menjadi brand fiktif baru.",
+            "Menggabungkan headline utama 'Sekolah Tangguh, Berakhlak, & Berwawasan Digital', tombol aksi jelas, serta blok angka kunci (2 Jurusan, 840+ Siswa Aktif, 1372+ Alumni) agar kredibilitas sekolah langsung terbaca.",
         },
         {
-          title: "Scannable Content Blocks",
+          title: "Navigasi Ringkas untuk Akses Cepat",
           detail:
-            "Mengatur ritme tipografi, label kategori, dan jarak antar-seksi agar halaman informasi yang padat tetap nyaman dibaca di layar desktop maupun perangkat mobile.",
+            "Menempatkan jalur penting seperti TeFa, Trial Class, PPDB, switcher bahasa ID/EN, dan tombol Unduh Informasi dalam satu navbar atas yang rapi.",
         },
       ],
       statusNote:
-        "Status saat ini: Design / Redesign. Lingkup pekerjaan pada proyek ini adalah perancangan UI/UX, penyusunan sitemap, dan arsitektur informasi website, bukan klaim implementasi seluruh sistem ke lingkungan production.",
+        "Status saat ini: Design / Redesign (Quarter Finalist Web Development — JHIC 2026). Fokus pekerjaan adalah perancangan ulang UI/UX, sitemap, dan information architecture website SMK Telkom Sidoarjo, bukan klaim bahwa seluruh fitur backend sudah berjalan di production.",
       reflection:
-        "Melalui JHIC, saya belajar bahwa redesign website yang efektif berawal dari ketepatan arsitektur informasi dan struktur navigasi sebelum melangkah ke penyempurnaan visual.",
+        "Melalui proyek redesign website SMK Telkom Sidoarjo ini, saya belajar bahwa desain ulang yang baik tidak sekadar mengganti tampilan, melainkan membenahi struktur navigasi dan alur informasi agar setiap pengunjung cepat menemukan apa yang mereka cari.",
     },
   },
   {
     slug: "skomda",
     number: "03",
     name: "Skomda",
-    fullTitle: "Skomda — Website Infrastructure Architecture Planning",
+    fullTitle: "Skomda — Perencanaan Arsitektur Infrastruktur Website",
     category: "Website Infrastructure / System Architecture",
     shortDescription:
-      "Exploring a scalable infrastructure architecture for a modern school website.",
+      "Eksplorasi perencanaan arsitektur infrastruktur website sekolah modern menggunakan Cloudflare, Cloudinary, dan Supabase/PostgreSQL.",
     detailedDescription:
-      "Skomda merupakan eksplorasi perencanaan arsitektur infrastruktur website dengan mempertimbangkan kebutuhan database, penyimpanan media, deployment, keamanan, dan layanan pendukung. Perancangan mengeksplorasi integrasi Supabase/PostgreSQL, Cloudinary, Cloudflare, serta layanan eksternal.",
+      "Skomda merupakan eksplorasi perencanaan arsitektur infrastruktur website sekolah dengan mempertimbangkan kebutuhan database, penyimpanan media, deployment, keamanan, dan skalabilitas layanan pendukung melalui Cloudflare, Cloudinary, serta Supabase/PostgreSQL.",
     status: "Architecture Planning",
     previewLabel: "Architecture Concept",
     toolsLabel: "Technologies",
@@ -238,66 +273,66 @@ export const featuredProjects: FeaturedProject[] = [
     imagePresentation: "landscape",
     imagePosition: "center",
     contributions: [
-      "Infrastructure planning",
-      "Architecture documentation",
-      "Technology evaluation",
-      "System architecture exploration",
+      "Perencanaan arsitektur infrastruktur website",
+      "Dokumentasi alur layanan & pembagian layer sistem",
+      "Evaluasi teknologi (Cloudflare, Cloudinary, Supabase/PostgreSQL)",
+      "Eksplorasi arsitektur pendukung ekosistem digital sekolah",
     ],
     caseStudy: {
       overview:
-        "Skomda merupakan eksplorasi perencanaan dan dokumentasi arsitektur infrastruktur untuk website sekolah modern, dengan memetakan bagaimana layanan database, media delivery, keamanan jaringan, dan deployment saling terhubung.",
+        "Skomda adalah eksplorasi perencanaan dan dokumentasi arsitektur infrastruktur untuk mendukung ekosistem website sekolah modern (termasuk konten interaktif & media berat seperti ruang pameran virtual TelkomVerse), dengan memetakan integrasi Cloudflare, Cloudinary, dan Supabase/PostgreSQL.",
       background:
-        "Website institusi pendidikan modern kerap menghadapi lonjakan akses pada momen tertentu serta mengelola banyak aset media seperti dokumentasi kegiatan dan publikasi. Proyek ini mengeksplorasi bagaimana arsitektur layanan terpisah dapat direncanakan agar beban kerja website lebih terstruktur dan terkelola.",
+        "Website institusi pendidikan modern semakin kaya akan aset visual, dokumentasi kegiatan, hingga konten interaktif. Proyek ini mengeksplorasi bagaimana pemisahan peran antar-layanan cloud dapat direncanakan sejak awal agar website tetap cepat, aman, dan mudah dikelola.",
       problemContext:
-        "Menempatkan database, penyimpanan gambar berukuran besar, serta lapisan aplikasi dalam satu titik tanpa pemisahan peran dapat menyulitkan pengelolaan performa dan keamanan. Diperlukan perencanaan arsitektur yang memetakan pembagian tanggung jawab antar-layanan secara jelas sebelum tahap implementasi.",
+        "Menempatkan database, penyimpanan file media berukuran besar, dan lapisan aplikasi tanpa pemisahan tanggung jawab berisiko membuat beban server tinggi saat trafik melonjak (misalnya saat masa PPDB atau pameran karya). Diperlukan pemetaan arsitektur yang jelas sebelum masuk tahap pengembangan penuh.",
       goals: [
-        "Mengevaluasi kombinasi layanan cloud untuk kebutuhan database relasional, manajemen aset media, dan lapisan perlindungan trafik.",
-        "Menyusun dokumentasi alur arsitektur sistem yang memisahkan lapisan edge/CDN, aplikasi web, penyimpanan media, dan database.",
-        "Memahami pertimbangan teknis dalam merancang infrastruktur website yang siap berkembang.",
+        "Mengevaluasi kombinasi layanan modern untuk kebutuhan relational database, media delivery, dan lapisan edge security.",
+        "Menyusun dokumentasi pemisahan layer antara edge/CDN (Cloudflare), aplikasi web, penyimpanan media (Cloudinary), dan database (Supabase/PostgreSQL).",
+        "Memahami bagaimana keputusan infrastruktur di balik layar berdampak langsung pada kecepatan dan pengalaman pengguna akhir.",
       ],
       roleSummary:
-        "Melakukan eksplorasi arsitektur sistem, evaluasi peran masing-masing layanan teknologi (Cloudflare, Cloudinary, Supabase/PostgreSQL), serta penyusunan dokumentasi perencanaan infrastruktur.",
+        "Melakukan eksplorasi system architecture, evaluasi peran teknologi (Cloudflare, Cloudinary, Supabase/PostgreSQL), serta penyusunan dokumentasi perencanaan infrastruktur website.",
       process: [
         {
           phase: "01",
-          title: "System Requirement Identification",
+          title: "Identifikasi Kebutuhan Sistem",
           description:
-            "Memetakan kebutuhan teknis utama website sekolah: pengelolaan data terstruktur, distribusi aset visual, keamanan akses, dan kemudahan deployment.",
+            "Memetakan kebutuhan teknis utama website sekolah: data akademik/konten terstruktur, distribusi aset visual & media interaktif, serta perlindungan trafik.",
         },
         {
           phase: "02",
-          title: "Service & Layer Evaluation",
+          title: "Evaluasi Layer & Layanan",
           description:
-            "Mengevaluasi pembagian peran antara Cloudflare pada lapisan DNS/edge security, Cloudinary untuk optimasi dan penyimpanan media, serta Supabase berbasis PostgreSQL untuk pengelolaan data.",
+            "Mengevaluasi peran Cloudflare untuk DNS/edge caching, Cloudinary untuk optimasi & delivery media, serta Supabase berbasis PostgreSQL untuk data relasional.",
         },
         {
           phase: "03",
-          title: "Architecture Mapping & Documentation",
+          title: "Pemetaan & Dokumentasi Arsitektur",
           description:
-            "Mendokumentasikan topologi hubungan antar-layanan dan alur permintaan data sebagai cetak biru perencanaan teknis.",
+            "Mendokumentasikan relasi antar-layanan sebagai referensi perencanaan teknis sebelum implementasi produksi.",
         },
       ],
       decisions: [
         {
-          title: "Decoupled Media Storage with Cloudinary",
+          title: "Pemisahan Penyimpanan Media via Cloudinary",
           detail:
-            "Merencanakan pemisahan aset gambar dan media dari penyimpanan utama aplikasi agar pengiriman gambar dapat dioptimalkan secara terpisah.",
+            "Memisahkan aset gambar dan media dari penyimpanan utama aplikasi agar pengiriman aset visual lebih ringan dan teroptimasi otomatis.",
         },
         {
-          title: "Managed Relational Data via Supabase & PostgreSQL",
+          title: "Data Relasional Terkelola via Supabase & PostgreSQL",
           detail:
-            "Mengeksplorasi penggunaan PostgreSQL pada ekosistem Supabase untuk struktur data konten sekolah yang membutuhkan konsistensi relasional.",
+            "Mengeksplorasi PostgreSQL pada ekosistem Supabase untuk menjaga konsistensi struktur data konten website sekolah.",
         },
         {
-          title: "Edge Protection & Caching Layer via Cloudflare",
+          title: "Lapisan Edge & Keamanan Dasar via Cloudflare",
           detail:
-            "Memosisikan Cloudflare di depan lapisan aplikasi dalam rancangan arsitektur untuk membantu pengelolaan DNS, caching aset statis, dan keamanan dasar trafik.",
+            "Memosisikan Cloudflare di depan aplikasi untuk membantu pengelolaan DNS, caching konten statis, dan mitigasi dasar trafik.",
         },
       ],
       statusNote:
-        "Status saat ini: Architecture Planning. Proyek ini merupakan eksplorasi perencanaan serta dokumentasi arsitektur sistem, bukan klaim bahwa seluruh infrastruktur layanan tersebut telah dioperasikan secara penuh di lingkungan production.",
+        "Status saat ini: Architecture Planning. Visual ruang pameran virtual 3D (TelkomVerse) menampilkan konteks eksplorasi ekosistem digital sekolah, sementara studi kasus ini berfokus pada perencanaan dan dokumentasi arsitektur infrastrukturnya—bukan klaim seluruh infrastruktur telah berjalan penuh di production.",
       reflection:
-        "Eksplorasi ini memperluas cara pandang saya sebagai desainer dan pengembang web pemula untuk memahami bagaimana keputusan infrastruktur di balik layar memengaruhi kecepatan, keandalan, dan pengalaman pengguna akhir.",
+        "Eksplorasi ini melatih saya untuk tidak hanya melihat website dari sisi tampilan antarmuka, tetapi juga memahami arsitektur sistem di balik layar yang menjaga performa dan pengalaman pengguna.",
     },
   },
 ];

@@ -19,13 +19,13 @@ export function ProjectsSection() {
               <SectionLabel label="02 / SELECTED WORK" />
               <h2
                 id="projects-heading"
-                className="font-heading text-section-heading font-extrabold uppercase text-ink"
+                className="font-heading text-section-heading font-extrabold text-ink"
               >
-                Projects I&apos;ve worked on.
+                Proyek pilihan.
               </h2>
               <p className="text-[15.5px] sm:text-[17px] text-body leading-relaxed">
-                A selection of digital projects and explorations where I work
-                across design, development, and technical problem-solving.
+                Kumpulan proyek digital dan eksplorasi di bidang UI/UX Design,
+                Front-End Web Development, serta perencanaan arsitektur sistem.
               </p>
             </div>
 
@@ -36,7 +36,7 @@ export function ProjectsSection() {
                 size="sm"
                 external
               >
-                <span>View GitHub Profile</span>
+                <span>Profil GitHub</span>
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </ButtonLink>
             </div>
