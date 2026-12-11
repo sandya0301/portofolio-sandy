@@ -85,7 +85,7 @@ export function DesignerPortraitFrame() {
           />
 
           <Image
-            src="/images/sandy/sandy-hero-editorial.jpg"
+            src="/images/Sandy/sandy-hero-editorial.jpg"
             alt="Sandya Hafifuddin Faristyo portrait"
             fill
             priority

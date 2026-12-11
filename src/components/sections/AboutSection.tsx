@@ -67,7 +67,7 @@ export function AboutSection() {
                       className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0A0C10]/65 via-transparent to-[#3363FF]/10"
                     />
                     <Image
-                      src="/images/sandy/sandy-about-editorial.jpg"
+                      src="/images/Sandy/sandy-about-editorial.jpg"
                       alt="Sandya Hafifuddin Faristyo at Puncak Cendono"
                       fill
                       sizes="(max-width: 768px) 90vw, 360px"
