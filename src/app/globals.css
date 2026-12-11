@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light Theme — "Drafting Paper & Cobalt" */
+  --color-bg: #f4f2ec;
+  --color-surface: #fcfbf8;
+  --color-surface-elevated: #ece9e0;
+  --color-ink: #0d1017;
+  --color-body: #384050;
+  --color-muted: #5f687a;
+  --color-border: #d5d2c8;
+
+  --color-primary: #1b4dff;
+  --color-primary-dark: #123cd4;
+  --color-blue-soft: #9bb6ff;
+  --color-blue-pale: #e4ecff;
+
+  --color-dark-surface: #0a0c10;
+  --color-dark-text: #f3f5f9;
+  --grid-line: rgba(13, 16, 23, 0.055);
+  --shadow-offset-color: #0d1017;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  /* Dark Theme — "Obsidian Cobalt" */
+  --color-bg: #0a0c10;
+  --color-surface: #11141b;
+  --color-surface-elevated: #171c26;
+  --color-ink: #f3f5f9;
+  --color-body: #a9b4c7;
+  --color-muted: #7e8aa0;
+  --color-border: #232a3b;
+
+  --color-primary: #3363ff;
+  --color-primary-dark: #4d78ff;
+  --color-blue-soft: rgba(51, 99, 255, 0.44);
+  --color-blue-pale: rgba(51, 99, 255, 0.15);
+
+  --color-dark-surface: #0a0c10;
+  --color-dark-text: #f3f5f9;
+  --grid-line: rgba(243, 245, 249, 0.045);
+  --shadow-offset-color: #3363ff;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-blue-soft: var(--color-blue-soft);
+  --color-blue-pale: var(--color-blue-pale);
+  --color-ink: var(--color-ink);
+  --color-body: var(--color-body);
+  --color-muted: var(--color-muted);
+  --color-canvas: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-elevated: var(--color-surface-elevated);
+  --color-line: var(--color-border);
+  --color-navy: var(--color-dark-surface);
+  --color-navy-text: var(--color-dark-text);
+
+  --font-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-body);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-body);
+    font-family: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    transition:
+      background-color 220ms var(--ease-smooth),
+      color 220ms var(--ease-smooth);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  /* Accessible Focus States */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Typography Hierarchy Helpers */
+.text-hero {
+  font-size: clamp(40px, 11vw, 60px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+@media (min-width: 768px) {
+  .text-hero {
+    font-size: clamp(54px, 6.4vw, 90px);
+    line-height: 0.96;
+  }
+}
+
+.text-section-heading {
+  font-size: clamp(28px, 8vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) {
+  .text-section-heading {
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.06;
+  }
+}
+
+/* Layout Container (Max 1200px) */
+.container-editorial {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 640px) {
+  .container-editorial {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-editorial {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-editorial {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+/* Architectural Blueprint Grid (adapts automatically to Light & Dark mode) */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(243, 245, 249, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 245, 249, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Tactile Anti-AI-Slop Hard Offset Interactive Hover */
+.tactile-primary {
+  transition:
+    transform 180ms var(--ease-smooth),
+    box-shadow 180ms var(--ease-smooth),
+    background-color 180ms var(--ease-smooth);
+}
+
+.tactile-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 0 var(--shadow-offset-color);
+}
+
+.tactile-primary:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 0 var(--shadow-offset-color);
+}
+
+.tactile-surface {
+  transition:
+    transform 180ms var(--ease-smooth),
+    box-shadow 180ms var(--ease-smooth),
+    border-color 180ms var(--ease-smooth);
+}
+
+.tactile-surface:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--color-primary);
+  box-shadow: 4px 4px 0 0 var(--color-primary);
+}
+
+/* Electric Blue Signature Marquee Grid & Continuous CSS Loop */
+.bg-electric-grid {
+  background-color: #2563eb;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 22s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScrollReverse 30s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-ribbon:hover .marquee-track,
+  .marquee-ribbon:hover .marquee-track-reverse {
+    animation-play-state: paused;
+  }
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tactile-primary:hover,
+  .tactile-surface:hover {
+    transform: none !important;
+  }
+
+  .marquee-track,
+  .marquee-track-reverse {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .marquee-duplicate {
+    display: none !important;
+  }
+}
