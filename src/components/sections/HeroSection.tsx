@@ -3,6 +3,7 @@ import { profileData } from "@/data/profile";
 import { ButtonLink } from "@/components/ui/Button";
 import { DesignerPortraitFrame } from "@/components/ui/DesignerPortraitFrame";
 import { HeroMotionItem } from "@/components/ui/HeroMotionItem";
+import { ManhwaHalftone, ManhwaSpeedlines } from "@/components/ui/ManhwaAccents";
 
 export function HeroSection() {
   const { hero } = profileData;
@@ -11,9 +12,13 @@ export function HeroSection() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative border-b border-line pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
+      className="relative overflow-hidden border-b border-line pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
     >
-      <div className="container-editorial">
+      {/* Subtle Manhwa Graphic Accents in Background Gutters */}
+      <ManhwaSpeedlines className="absolute -top-4 right-0 w-72 sm:w-96 opacity-70" />
+      <ManhwaHalftone className="absolute bottom-4 left-2 w-36 opacity-45" />
+
+      <div className="container-editorial relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column — Line-by-Line Staggered Editorial Identity */}
           <div className="lg:col-span-7 space-y-6">

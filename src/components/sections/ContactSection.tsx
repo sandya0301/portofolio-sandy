@@ -4,6 +4,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
+import { ManhwaSpeedlines } from "@/components/ui/ManhwaAccents";
 
 export function ContactSection() {
   const { contact } = profileData;
@@ -16,8 +17,9 @@ export function ContactSection() {
     >
       <div className="container-editorial">
         <RevealOnScroll>
-          <div className="rounded-xl border border-line bg-surface p-7 sm:p-10 lg:p-14 shadow-[6px_6px_0px_0px_var(--color-border)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
+          <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-7 sm:p-10 lg:p-14 shadow-[6px_6px_0px_0px_var(--color-border)]">
+            <ManhwaSpeedlines className="absolute -bottom-4 -right-6 w-64 sm:w-80 opacity-55" />
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
               <div className="lg:col-span-7 space-y-4">
                 <SectionLabel label={contact.sectionLabel} />
                 <h2

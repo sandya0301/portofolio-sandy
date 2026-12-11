@@ -4,15 +4,18 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ButtonLink } from "@/components/ui/Button";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { ProjectsShowcase } from "@/components/ui/ProjectsShowcase";
+import { ManhwaHalftone, ManhwaStamp } from "@/components/ui/ManhwaAccents";
 
 export function ProjectsSection() {
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-b border-line py-16 sm:py-20 lg:py-24 scroll-mt-16"
+      className="relative overflow-hidden border-b border-line py-16 sm:py-20 lg:py-24 scroll-mt-16"
     >
-      <div className="container-editorial space-y-10 lg:space-y-12">
+      <ManhwaHalftone className="absolute top-6 right-4 w-36 opacity-40" />
+
+      <div className="container-editorial relative z-10 space-y-10 lg:space-y-12">
         <RevealOnScroll>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3.5">
@@ -29,7 +32,8 @@ export function ProjectsSection() {
               </p>
             </div>
 
-            <div className="shrink-0">
+            <div className="flex items-center gap-3 shrink-0">
+              <ManhwaStamp code="ARC.02" label="PORTFOLIO" className="hidden sm:inline-flex" />
               <ButtonLink
                 href={profileData.githubUrl}
                 variant="secondary"
